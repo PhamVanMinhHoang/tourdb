@@ -1,0 +1,7 @@
+vendor
+.env*
+.history
+storage/vietiso/logs
+storage/vietiso/app.pid
+.idea
+minio-data

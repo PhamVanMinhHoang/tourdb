@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <style>
+            @font-face {
+                font-family: "Inter";
+                font-weight: 400;
+                src: url("file://{{ path_font }}/Inter-Regular.ttf")
+                    format("truetype");
+            }
+            @font-face {
+                font-family: "Inter";
+                font-weight: 700;
+                src: url("file://{{ path_font }}/Inter-Bold.ttf")
+                    format("truetype");
+            }
+            body {
+                font-family: "DejaVu Sans", sans-serif;
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 1.5;
+                color: #000;
+            }
+            @page {
+                margin-top: 30px;
+                margin-bottom: 80px;
+                margin-left: 74px;
+                margin-right: 74px;
+            }
+            h1 {
+                text-align: center !important;
+                font-size: 20px;
+                font-weight: 500;
+                margin: unset;
+                margin-bottom: 12px;
+                border-bottom: 1px solid #000;
+            }
+            h3 {
+                font-size: 14px;
+                font-weight: 700;
+                color: #2067da;
+                margin: unset;
+                margin-bottom: 8px;
+            }
+            .box_booking_reference {
+                font-weight: 500;
+            }
+            .table_qr {
+                border: 1px solid #000;
+                font-size: 13px;
+            }
+            .table_qr span {
+                font-weight: 700;
+            }
+            .table_booking_info th {
+                font-size: 14px;
+                font-weight: 700;
+                color: #2067da;
+                text-align: left;
+            }
+            .table_booking_info td {
+                font-size: 13px;
+                font-weight: 400;
+            }
+            .table_booking_info td span {
+                font-weight: 500;
+            }
+            .table_service {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .table_service th,
+            .table_service td {
+                border: 1px solid #000;
+                padding: 5px 12px;
+                font-size: 12px;
+                text-align: left;
+            }
+            hr {
+                margin: 18px 0;
+                border-bottom: 1px solid #000;
+            }
+        </style>
+    </head>
+    <body>
+        <section class="header">
+            <div class="header_line"></div>
+            <div class="header_content">
+                <table style="width: 100%; border-collapse: collapse">
+                    <tr>
+                        <td style="width: 50%; text-align: left">
+                            <img
+                                src="{{ data_place.logo }}"
+                                alt="Logo"
+                                style="max-height: 60px"
+                            />
+                        </td>
+                        <td
+                            style="
+                                width: 50%;
+                                text-align: right;
+                                font-size: 10px;
+                            "
+                        >
+                            <p>{{ data_place.address }}</p>
+                            <p>{{ data_place.phone }}</p>
+                            <a
+                                href="{{ data_place.protocol_url }}://{{
+                                    data_place.website_url
+                                }}"
+                                target="_blank"
+                            >
+                                {{ data_place.website_url }}
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        <section class="body">
+            <div class="box_booking_reference">
+                <p>Booking Reference:</p>
+                <p>{{ data_booking.code }}</p>
+            </div>
+            <h1 style="margin-bottom: 30px">E-Ticket</h1>
+            <!-- <div class="box_admission">
+                <table style="width: 100%; margin-bottom: 10px">
+                    <tr>
+                        <td style="width: 75%"></td>
+                        <td style="padding: 10px 14px">Admission No:</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 75%"></td>
+                        <td style="padding: 10px 14px">
+                            JOM4201KQ0035BG00IW4S
+                        </td>
+                    </tr>
+                </table>
+            </div> -->
+            <div class="box_table_qr">
+                <table
+                    style="width: 100%; margin-bottom: 20px"
+                    class="table_qr"
+                >
+                    <tr>
+                        <td style="width: 75%; padding: 14px 14px">
+                            <span>Name: </span>{{ data_booking.full_name }}
+                        </td>
+                        <td
+                            rowspan="3"
+                            valign="middle"
+                            style="
+                                padding: 14px 30px;
+                                border-left: 2px dashed #999;
+                            "
+                        >
+                            <img
+                                src="{{ qr_url }}"
+                                alt="QR Code"
+                                width="200"
+                                height="200"
+                            />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 75%; padding: 10px 14px">
+                            <span>Visit Date: </span>
+                            {{ data_booking.usage_date }}
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 75%; padding: 10px 14px">
+                            <span>Items: </span>{{ data_quantity }}
+                        </td>
+                        <td></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="box_table_booking_info">
+                <table
+                    style="width: 100%; margin-bottom: 20px"
+                    class="table_booking_info"
+                >
+                    <tr>
+                        <th style="width: 50%"><h3>Booking information</h3></th>
+                        <th style="width: 50%"></th>
+                    </tr>
+                    <tr>
+                        <td style="width: 50%">
+                            <span>Booking time: </span
+                            >{{ data_booking.created_at }}
+                        </td>
+                        <td style="width: 50%">
+                            <span>Payment time: </span
+                            >{{ data_payment.payment_date }}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="box_table_service">
+                <h3>List of services</h3>
+                <table style="width: 100%" class="table_service">
+                    <tr>
+                        <th style="width: 10%; text-align: center">No.</th>
+                        <th>Ticket type</th>
+                        <th>Services</th>
+                        <th style="width: 10%; text-align: center">Qty</th>
+                        <th style="width: 15%; text-align: center">
+                            Price ({{ symbol_currency }})
+                        </th>
+                        <th style="width: 15%; text-align: center">
+                            Total ({{ symbol_currency }})
+                        </th>
+                    </tr>
+                    {% for item in data_booking_item %}
+                    <tr>
+                        <td style="text-align: center">{{ loop.index }}</td>
+                        <td>{{ item.ticket_title }}</td>
+                        <td>{{ item.title }}</td>
+                        <td style="text-align: center">{{ item.quantity }}</td>
+                        <td style="text-align: right">
+                            {{ item.price_sale_after_tax|number_format(0, '.', ',') }}
+                        </td>
+                        <td style="text-align: right">
+                            {{ item.total_sale_after_tax|number_format(0, '.', ',') }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            <hr />
+            <div class="box_policy">
+                <h3>Conditions of Entry</h3>
+                <div style="font-size: 12px; margin-bottom: 16px">
+                    {{ data_place.condition_entry|raw }}
+                </div>
+            </div>
+        </section>
+        <section class="footer">
+            <h3 style="text-align: center">
+                ** Visitors are encouraged to arrive at least 15 minutes before
+                scheduled tours or programs. **
+            </h3>
+        </section>
+    </body>
+</html>

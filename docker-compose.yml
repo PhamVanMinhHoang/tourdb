@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  php:
+    build:
+      context: ./docker/php/${PHP_VERSION}
+      args:
+        COMPOSER_VERSION: ${COMPOSER_VERSION}
+    restart: "always"
+    ports:
+      - "9090:9090"
+    volumes:
+      - .:/var/www/html
+      - ./docker/php/${PHP_VERSION}/php.ini:/usr/local/etc/php/php.ini
+
+  minio:
+    image: quay.io/minio/minio:latest
+    container_name: minio
+    restart: unless-stopped
+    ports:
+      - "9000:9000" # S3 API endpoint
+      - "9092:9092" # Web console
+    environment:
+      MINIO_ROOT_USER: minioadmin      # thay user của bạn
+      MINIO_ROOT_PASSWORD: minioadmin  # thay pass của bạn
+    command: server /data --console-address ":9092"
+    volumes:
+      - ./minio-data:/data  # dữ liệu được lưu ở ./minio-data trên host
+
+  mc:  # (tùy chọn) MinIO Client, để thao tác CLI
+    image: quay.io/minio/mc:latest
+    container_name: minio-mc
+    depends_on:
+      - minio
+    entrypoint: /bin/sh
